@@ -4,6 +4,19 @@ Notable changes to Permitra. Dates use ISO format (YYYY-MM-DD).
 
 ## Unreleased
 
+- **Dependencies: FastAPI 0.170, Starlette 1.11, uvicorn 0.58, SQLAlchemy
+  2.1.10, cryptography 51, Vite 8.4.6, @vitejs/plugin-react 6.4.0,
+  react-router-dom 7.18.8.** The routine lift that bundles the three open
+  Dependabot pull requests (backend group, frontend group, filelock). The
+  locks were recompiled with `--upgrade`, so the transitive pins moved as
+  well (among them python-multipart 0.0.37, PyYAML 6.0.5, webauthn 3.1.0,
+  aerleon 1.19.0). The development tools move too: ruff 0.17.8, coverage
+  7.18.1, and filelock 4.7.0, which clears the advisories reported against
+  filelock 4.2.12. filelock is a development dependency and is not part of
+  the runtime image. No behaviour change expected; both audits are clean.
+  Operators have nothing to configure, the next `up --build` installs the
+  new versions.
+
 - **The frontend image installs from the lock file.** `frontend/Dockerfile`
   copied only `package.json` and ran `npm install`, which resolved the
   version ranges anew on every build: the image could hold newer packages
